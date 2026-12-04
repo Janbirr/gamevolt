@@ -1,13 +1,12 @@
-// Edit the packages below. amount = in-game currency, price = PHP.
-// Example: 50 = 56 PHP. The other tiers use the same rate (1 = 1.12 PHP) as placeholders.
+
 var games = [
-  { id: "mlbb", name: "Mobile Legends: Bang Bang", currency: "Diamonds", icon: "⚔️",
+  { id: "mlbb", name: "Mobile Legends: Bang Bang", currency: "Diamonds", icon: "images/mlbb.jpg",
     packages: [{ amount: 50, price: 56 }, { amount: 100, price: 112 }, { amount: 250, price: 280 }, { amount: 500, price: 560 }, { amount: 1000, price: 1120 }] },
-  { id: "codm", name: "Call of Duty Mobile", currency: "CP", icon: "🎯",
+  { id: "codm", name: "Call of Duty Mobile", currency: "CP", icon: "images/codm.jpg",
     packages: [{ amount: 50, price: 56 }, { amount: 100, price: 112 }, { amount: 250, price: 280 }, { amount: 500, price: 560 }, { amount: 1000, price: 1120 }] },
-  { id: "hok", name: "Honor of Kings", currency: "Tokens", icon: "👑",
+  { id: "hok", name: "Honor of Kings", currency: "Tokens", icon: "images/hok.jpg",
     packages: [{ amount: 50, price: 56 }, { amount: 100, price: 112 }, { amount: 250, price: 280 }, { amount: 500, price: 560 }, { amount: 1000, price: 1120 }] },
-  { id: "pubgm", name: "PUBG Mobile", currency: "UC", icon: "🔫",
+  { id: "pubgm", name: "PUBG Mobile", currency: "UC", icon: "images/pubgm.webp",
     packages: [{ amount: 50, price: 56 }, { amount: 100, price: 112 }, { amount: 250, price: 280 }, { amount: 500, price: 560 }, { amount: 1000, price: 1120 }] }
 ];
 
@@ -77,7 +76,7 @@ function showGames() {
     var game = games[i];
     html += '<article class="game-card">';
     html += '<div class="game-select">';
-    html += '<span class="game-icon">' + game.icon + '</span>';
+    html += '<img class="game-icon" src="' + game.icon + '" alt="' + game.name + ' icon">';
     html += '<strong>' + game.name + '</strong>';
     html += '<span>Currency: ' + game.currency + '</span>';
     html += '</div>';

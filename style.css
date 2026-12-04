@@ -255,14 +255,13 @@ button:disabled {
   font-size: 13px;
 }
 .game-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  font-size: 27px;
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
   border-radius: 15px;
-  background: linear-gradient(145deg, rgba(139,92,246,.24), rgba(34,211,238,.12));
-  border: 1px solid rgba(160,180,230,.16);
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(160,180,230,.20);
 }
 .game-select {
   display: flex;
@@ -296,7 +295,9 @@ button:disabled {
   font-size: 13px;
 }
 .game-select .game-icon {
-  font-size: 29px;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
 }
 .custom-amount {
   display: grid;
