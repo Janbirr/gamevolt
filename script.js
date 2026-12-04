@@ -1,12 +1,12 @@
 
 var games = [
-  { id: "mlbb", name: "Mobile Legends: Bang Bang", currency: "Diamonds", icon: "images/mlbb.jpg",
+  { id: "mlbb", name: "Mobile Legends: Bang Bang", currency: "Diamonds", icon: "mlbb.jpg",
     packages: [{ amount: 50, price: 56 }, { amount: 100, price: 112 }, { amount: 250, price: 280 }, { amount: 500, price: 560 }, { amount: 1000, price: 1120 }] },
-  { id: "codm", name: "Call of Duty Mobile", currency: "CP", icon: "images/codm.jpg",
+  { id: "codm", name: "Call of Duty Mobile", currency: "CP", icon: "codm.jpg",
     packages: [{ amount: 50, price: 56 }, { amount: 100, price: 112 }, { amount: 250, price: 280 }, { amount: 500, price: 560 }, { amount: 1000, price: 1120 }] },
-  { id: "hok", name: "Honor of Kings", currency: "Tokens", icon: "images/hok.jpg",
+  { id: "hok", name: "Honor of Kings", currency: "Tokens", icon: "hok.jpg",
     packages: [{ amount: 50, price: 56 }, { amount: 100, price: 112 }, { amount: 250, price: 280 }, { amount: 500, price: 560 }, { amount: 1000, price: 1120 }] },
-  { id: "pubgm", name: "PUBG Mobile", currency: "UC", icon: "images/pubgm.webp",
+  { id: "pubgm", name: "PUBG Mobile", currency: "UC", icon: "pubgm.webp",
     packages: [{ amount: 50, price: 56 }, { amount: 100, price: 112 }, { amount: 250, price: 280 }, { amount: 500, price: 560 }, { amount: 1000, price: 1120 }] }
 ];
 
