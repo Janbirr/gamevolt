@@ -242,16 +242,16 @@ function setupCheckout() {
       return;
     }
     if (gameId === "") {
-      showMessage("Please enter your Game ID / User ID.", true);
+      showMessage("Please enter your Server ID.", true);
       return;
     }
-    if (!/^\d+$/.test(gameId)) {
-      showMessage("Game ID / User ID must contain numbers only.", true);
+    if (gameId.trim() === "" || isNaN(gameId)) {
+      showMessage("Server ID must contain numbers only.", true);
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email.trim() === "" || !email.includes("@") || !email.includes(".")) {
       showMessage("Please enter a valid email address.", true);
-      return;
+     return;
     }
     if (cartHasMLBB() && zoneId === "") {
       showMessage("Zone ID is required for Mobile Legends: Bang Bang.", true);
@@ -294,7 +294,7 @@ function setupCheckout() {
     showCart();
     showConfirmation(order);
     showOrders();
-    showMessage("Your order was saved successfully.", false);
+    showMessage("Your order is being processed", false);
   });
 }
 
@@ -307,13 +307,13 @@ function showMessage(message, isError) {
 function showConfirmation(order) {
   var section = document.getElementById("confirmationSection");
   var area = document.getElementById("summaryDetails");
-  var html = '<h3>Reference Number: ' + order.reference + '</h3>';
+  var html = '<h3>Order Number: ' + order.reference + '</h3>';
   html += '<p><strong>Status:</strong> ' + order.status + '</p>';
   html += '<p><strong>Player Name:</strong> ' + order.playerName + '</p>';
   html += '<p><strong>Game ID / User ID:</strong> ' + order.gameId + '</p>';
   if (order.zoneId) html += '<p><strong>Server / Zone ID:</strong> ' + order.zoneId + '</p>';
   html += '<p><strong>Email:</strong> ' + order.email + '</p>';
-  html += '<p><strong>Payment:</strong> ' + order.payment + ' (simulated)</p>';
+  html += '<p><strong>Payment:</strong> ' + order.payment + '</p>';
   html += '<p><strong>Date:</strong> ' + order.date + '</p><h3>Items</h3><ul>';
   for (var i = 0; i < order.items.length; i++) {
     var item = order.items[i];
@@ -353,7 +353,7 @@ function showOrders() {
   }
 
   if (filtered.length === 0) {
-    area.innerHTML = '<p class="message">No orders found.</p>';
+    area.innerHTML = '<p class="message">You have no order yet</p>';
     return;
   }
 
