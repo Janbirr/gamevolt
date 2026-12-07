@@ -59,6 +59,7 @@ function money(amount) {
 document.addEventListener("DOMContentLoaded", function () {
   var page = document.body.getAttribute("data-page");
   if (page === "games") showGames();
+  if (page === "game-detail") showGameDetail();
   if (page === "cart") {
     showCart();
     setupCheckout();
@@ -74,24 +75,39 @@ function showGames() {
   var html = "";
   for (var i = 0; i < games.length; i++) {
     var game = games[i];
-    html += '<article class="game-card">';
+    html += '<a class="game-card game-choice" href="' + game.id + '.html">';
     html += '<div class="game-select">';
     html += '<img class="game-icon" src="' + game.icon + '" alt="' + game.name + ' icon">';
     html += '<strong>' + game.name + '</strong>';
     html += '<span>Currency: ' + game.currency + '</span>';
     html += '</div>';
-    html += '<div class="custom-amount">';
-    html += '<label for="package-' + game.id + '">Choose a package</label>';
-    html += '<select id="package-' + game.id + '">';
-    for (var p = 0; p < game.packages.length; p++) {
-      var pack = game.packages[p];
-      html += '<option value="' + pack.amount + '">' + pack.amount + ' ' + game.currency + ' = ' + money(pack.price) + '</option>';
-    }
-    html += '</select>';
-    html += '<button type="button" onclick="addToCart(\'' + game.id + '\')">Add to Cart</button>';
-    html += '<div id="cartMsg-' + game.id + '" aria-live="polite"></div>';
-    html += '</div></article>';
+    html += '<div class="game-choice-footer">Choose Game <span>→</span></div>';
+    html += '</a>';
   }
+  area.innerHTML = html;
+}
+
+function showGameDetail() {
+  var gameId = document.body.getAttribute("data-game");
+  var game = findGame(gameId);
+  var area = document.getElementById("gameDetail");
+  if (!game || !area) return;
+
+  document.title = game.name + " Top-Up - GameVolt";
+  var html = '<div class="game-detail-heading">';
+  html += '<img class="game-icon" src="' + game.icon + '" alt="' + game.name + ' icon">';
+  html += '<div><h2>' + game.name + '</h2><p>Choose how much ' + game.currency + ' you want to recharge.</p></div></div>';
+  html += '<div class="package-grid">';
+  for (var i = 0; i < game.packages.length; i++) {
+    var pack = game.packages[i];
+    html += '<article class="package-card package-option">';
+    html += '<div class="package-amount">' + pack.amount + '</div>';
+    html += '<p>' + game.currency + '</p>';
+    html += '<strong>' + money(pack.price) + '</strong>';
+    html += '<button type="button" onclick="addToCart(\'' + game.id + '\', ' + pack.amount + ')">Add to Cart</button>';
+    html += '</article>';
+  }
+  html += '</div><div id="cartMsg-' + game.id + '" aria-live="polite"></div>';
   area.innerHTML = html;
 }
 
@@ -109,11 +125,16 @@ function findGame(gameId) {
   return null;
 }
 
-function addToCart(gameId) {
+function addToCart(gameId, selectedAmount) {
   var selectedGame = findGame(gameId);
   if (!selectedGame) return;
 
-  var amount = Number(document.getElementById("package-" + gameId).value);
+  var amount = Number(selectedAmount);
+  if (!amount) {
+    var packageSelect = document.getElementById("package-" + gameId);
+    if (!packageSelect) return;
+    amount = Number(packageSelect.value);
+  }
   var pack = null;
   for (var i = 0; i < selectedGame.packages.length; i++) {
     if (selectedGame.packages[i].amount === amount) pack = selectedGame.packages[i];
